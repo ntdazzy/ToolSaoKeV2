@@ -1,0 +1,16 @@
+# Tauri build output
+/src-tauri/target/
+/src-tauri/gen/
+
+# Frontend
+/dist/
+/node_modules/
+.vite/
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# OS
+Thumbs.db

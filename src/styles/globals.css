@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Light theme tokens ===== */
+:root,
+:root[data-theme="light"] {
+  --bg-main: #eef3f9;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #f1f5f9;
+  /* Header table — match tone xanh airy (giống --border nhưng đậm hơn 1 chút) */
+  --bg-header: #dbe4f0;
+  --bg-header-fg: #1e3a5c;
+  /* Vạch ngăn cách cột trong header */
+  --bg-header-divider: #a8b8cf;
+
+  --text-primary: #18212f;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --border: #dbe4f0;
+  --border-strong: #cbd5e1;
+
+  --status-matched: #f0f9ff;
+  --status-review: #fef3c7;
+  --status-unmatched: #fecdd3;
+
+  --chip-matched: #dcfce7;
+  --chip-matched-fg: #166534;
+  --chip-review: #fef3c7;
+  --chip-review-fg: #92400e;
+  --chip-unmatched: #fecdd3;
+  --chip-unmatched-fg: #9f1239;
+
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --accent-subtle: #dbeafe;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+/* ===== Dark theme tokens ===== */
+:root[data-theme="dark"] {
+  /* Surface layers — bg-main tối nhất, bg-card sáng hơn để có độ depth */
+  --bg-main: #0a0f1c;
+  --bg-card: #151c2e;
+  --bg-subtle: #1c2438;
+  --bg-hover: #232d44;
+  /* Header table — slate đậm hơn subtle với accent text */
+  --bg-header: #243149;
+  --bg-header-fg: #dbeafe;
+  /* Vạch ngăn cách cột trong header */
+  --bg-header-divider: #4b5b7a;
+
+  /* Text — đủ tương phản */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border: #2a3756;
+  --border-strong: #475569;
+
+  /* Status row tints — đậm hơn để phân biệt rõ với bg-card */
+  --status-matched: #064e3b;
+  --status-review: #713f12;
+  --status-unmatched: #7f1d1d;
+
+  /* Chip — tăng saturation để text nổi bật trên nền tối */
+  --chip-matched: #166534;
+  --chip-matched-fg: #bbf7d0;
+  --chip-review: #92400e;
+  --chip-review-fg: #fef3c7;
+  --chip-unmatched: #991b1b;
+  --chip-unmatched-fg: #fee2e2;
+
+  --accent: #3b82f6;
+  --accent-fg: #ffffff;
+  --accent-subtle: #1e3a8a;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+button {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 0%,
+    var(--bg-hover) 50%,
+    var(--bg-subtle) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 6px;
+}
+
+/* Indeterminate top progress bar — dùng khi đang transition tab */
+.top-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 2px;
+  width: 25%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+  animation: progressBar 1.6s infinite linear;
+}
+
+/* Smooth tab content transition */
+.tab-content {
+  animation: fadeIn 180ms ease-out;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

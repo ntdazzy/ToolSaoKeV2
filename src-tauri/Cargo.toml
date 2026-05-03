@@ -1,0 +1,52 @@
+[package]
+name = "tool-saoke-v2"
+version = "2.0.0"
+description = "Tool đối soát giao dịch hệ thống vs sao kê Techcombank"
+authors = ["BSR Reconciliation Team"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "tool_saoke_v2_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.3", features = [] }
+
+[dependencies]
+tauri = { version = "2.1.1", features = [] }
+tauri-plugin-dialog = "2.0.3"
+tauri-plugin-fs = "2.0.3"
+tauri-plugin-shell = "2.0.2"
+
+# Excel reading: cả .xls (BIFF) lẫn .xlsx
+calamine = { version = "0.26", features = ["dates"] }
+# Excel writing
+rust_xlsxwriter = "0.79"
+# SQLite history
+rusqlite = { version = "0.32", features = ["bundled"] }
+# Serde JSON IPC
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+# Regex cho reference token extraction
+regex = "1.11"
+once_cell = "1.20"
+# Unicode normalization (NFD remove accents, giữ CJK)
+unicode-normalization = "0.1"
+# Logging
+log = "0.4"
+env_logger = "0.11"
+# Hash sets for tokens
+ahash = "0.8"
+
+[dev-dependencies]
+pretty_assertions = "1.4"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
